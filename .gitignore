@@ -1,0 +1,13 @@
+# Binaries
+hello-go
+hello-go-*
+*.exe
+
+# Build / cache
+bin/
+build/
+dist/
+*.out
+
+# OS
+.DS_Store

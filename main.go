@@ -21,12 +21,7 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 		Host:    os.Getenv("HOSTNAME"),
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	if err := json.NewEncoder(w).Encode(msg); err != nil {
-		log.Printf("encode error: %v", err)
-		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte(`{"error":"internal"}`))
-		return
-	}
+	json.NewEncoder(w).Encode(msg)
 }
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
@@ -44,7 +39,5 @@ func main() {
 	}
 
 	log.Printf("Server running on :%s", port)
-	if err := http.ListenAndServe(":"+port, nil); err != nil {
-		log.Fatal(err)
-	}
+	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
